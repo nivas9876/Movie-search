@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie</title>
+    <link href="styleindex.css" rel="stylesheet">
+</head>
+<body>
+    <div id="loginpage">
+    <table>
+        <tr>
+    <td><label for="username">Username:</label></td>
+    <td><input type="text" id="username"></td>
+    </tr>
+
+    <tr>
+    <td><label for="password">Password:</label></td>
+     <td><input type="password" id="password"></td>
+    </tr>
+    <tr>
+        <td><button type="submit" onclick="login()">Submit</button></td>
+        <td><button type="reset">Reset</button></td>
+    </tr>
+    </table>
+    <p id="errorMsg" style="color:red;"></p>
+    </div>
+
+    <script>
+        async function login() {
+            const username = document.getElementById("username").value.trim();
+            const password = document.getElementById("password").value.trim();
+            const errormsg = document.getElementById("errorMsg");
+
+            try{
+            let res = await fetch("users.json");
+            const users = await res.json();
+
+            let user = users.find(u => u.name === username && u.password === password);
+
+            if(user) {
+                  errormsg.style.color = "green";
+                  errormsg.textContent = "Login Successful! Redirecting...";
+
+                 setTimeout(() => {
+                 window.location.href = "moviepage.html";
+                 }, 1000);
+            } else {
+                  errormsg.textContent = "Invalid Username or password";
+            }
+            } catch (error) {
+             errormsg.textContent = "Error loading users.json";
+             console.error(error);
+            }
+        }
+    </script>
+</body>
+</html>
